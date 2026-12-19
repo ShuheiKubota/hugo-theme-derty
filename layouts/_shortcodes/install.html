@@ -1,0 +1,3 @@
+<install manifest="{{ .Get "manifest" }}">{{- if .Inner -}}
+{{.Inner | safeHTML }}
+{{- end -}}</install>
