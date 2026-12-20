@@ -13,7 +13,7 @@
     シリーズ: <最初の方のページ  最新の方のページ>
   */}}
   {{ if .CurrentSection.Params.series }}
-    {{ $pages := .CurrentSection.Pages.ByTitle }}
+    {{ $pages := partialCached "series_pages.html" .CurrentSection .CurrentSection.RelPermalink }}
     {{ $prev = $pages.Next . }}
     {{ $next = $pages.Prev . }}
   {{ end }}

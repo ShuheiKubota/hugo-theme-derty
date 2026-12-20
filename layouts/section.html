@@ -11,7 +11,7 @@
   */}}
   {{ $pages := .Pages }}
   {{ if .Param "series" }}
-    {{ $pages = .Pages.ByTitle }}
+    {{ $pages = partialCached "series_pages.html" . .RelPermalink }}
   {{ end }}
 
   {{/* ページネーション */}}

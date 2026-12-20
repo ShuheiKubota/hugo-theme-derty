@@ -1,0 +1,28 @@
+{{/*
+  シリーズもののセクションを受け取り、並べ替えたコンテンツの一覧を返す。
+
+  - タイトル中の最初の数字列を数値とみなし、その昇順
+  - 数字列が同じ場合はタイトルの昇順
+  - 数字列を含まないものは末尾 (タイトルの昇順)
+*/}}
+{{ $numbered := slice }}
+{{ $unnumbered := slice }}
+{{ range .Pages.ByTitle }}
+  {{ $digits := findRE `[0-9]+` .Title 1 }}
+  {{ if $digits }}
+    {{ $numbered = $numbered | append (dict "number" (float (index $digits 0)) "page" .) }}
+  {{ else }}
+    {{ $unnumbered = $unnumbered | append . }}
+  {{ end }}
+{{ end }}
+
+{{ $pages := first 0 .Pages }}
+{{ range sort $numbered "number" }}
+  {{ $pages = $pages | append .page }}
+{{ end }}
+{{ range $unnumbered }}
+  {{ $pages = $pages | append . }}
+{{ end }}
+
+{{ return $pages }}
+{{/* vim: set et ft=html sts=2 sw=2 ts=2 : */}}
